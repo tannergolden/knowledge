@@ -1,6 +1,6 @@
 <!--
 title: '🐳 DEVELOPMENT CONTAINER'
-description: 'The BRAIN development container: what it installs for working in the vault and running its checks, and how to add a toolchain for code a project or a venture keeps there. Read it before opening the vault in a container, or before changing what the container installs.'
+description: 'The development container for working in the vault: the environment image, with every tool the checks run at the versions CI installs.'
 type: index
 -->
 
@@ -10,9 +10,9 @@ type: index
 
 <a name="top"></a>
 
-**The BRAIN container: what the vault's notes and checks need, and nothing more.**
+**The vault, worked on with the tools every check runs.**
 
-_Python for the checks, nothing else by default._
+_The environment's image, and the vault's own hooks._
 
 </div>
 
@@ -20,29 +20,26 @@ _Python for the checks, nothing else by default._
 
 ## 💡 What This Folder Is For
 
-Open the vault in a dev container - <kbd>Reopen in Container</kbd> in VS
-Code, or a Codespace - and this folder decides what you get: the **BRAIN**
-container, as `devcontainer.json` names it, with an Ubuntu base image, git, the
-common shell utilities, and a handful of editor extensions for Markdown and the
-configuration files beside it.
+Open the repository in a dev container - <kbd>Reopen in Container</kbd> in VS
+Code, or a Codespace - and this folder decides what you get: the environment's
+image, [`ghcr.io/tannergolden/environment:1`](https://github.com/tannergolden/environment).
+It holds git, Python 3.12, Node.js 22 and every tool the standards' checks run,
+at the versions CI installs them at, so the vault's checks,
+`check-vault.py`, the validator and their tests, run here as they run in CI.
 
-**A vault is plain Markdown, so nothing is installed for any language but
-one.** A toolchain nobody needs costs a slow rebuild every time the container
-is made.
+When it is created it does what the template's container does: installs the
+scripts' requirement, PyYAML, switches on the
+[git hooks](../.github/scripts/hooks/README.md), and sets the commit message
+template. The image already holds gitleaks, at the version CI scans with, so
+the `pre-commit` hook scans what you stage for secrets with the same one.
 
-**Python is that one, and it is not a language choice.** The checks this
-repository runs are Python: the vault's own scripts, which need only the
-standard library, and the checks on its configuration (the validator, the stub
-checker and the commit-message hook), with their tests. So the container
-installs Python and the scripts' one requirement, PyYAML, and switches on the
-[git hooks](../.github/scripts/hooks/README.md) when it is created. A
-container that cannot run those checks cannot tell you whether CI will pass.
-It also installs gitleaks from Ubuntu's archive, so the `pre-commit` hook
-scans what you stage for secrets. That release trails gitleaks itself, and CI
-scans every pull request with the current one.
+**This file is the vault's own.** [`.github/template-derive.json`](../.github/template-derive.json)
+excludes `.devcontainer`, so a sync from the golden path template never puts
+that template's language-neutral container back. A repository generated from
+this vault still keeps this one current.
 
 `.gitattributes` marks this folder `export-ignore`, so `git archive` leaves it
-out of a source tarball. It is for working in the vault, not for shipping it.
+out of a source tarball. It is for developing the project, not for shipping it.
 
 ---
 
@@ -50,10 +47,10 @@ out of a source tarball. It is for working in the vault, not for shipping it.
 
 <!-- AUTO-INDEX:BEGIN dir=. style=log -->
 
-| Entry                                    | Purpose                                                |
-| :--------------------------------------- | :----------------------------------------------------- |
-| [`devcontainer.json`](devcontainer.json) | Development container - deliberately language-neutral. |
-| [`README.md`](README.md)                 | This file.                                             |
+| Entry                                    | Purpose                                                       |
+| :--------------------------------------- | :------------------------------------------------------------ |
+| [`devcontainer.json`](devcontainer.json) | Development container for the vault: the environment's image. |
+| [`README.md`](README.md)                 | This file.                                                    |
 
 <!-- AUTO-INDEX:END -->
 
@@ -62,22 +59,15 @@ from what each file says about itself.
 
 ---
 
-## ⚙️ Adding To It
+## ⚙️ Keeping It In Step
 
-- [ ] **To search and read the offline knowledge bases** inside the container,
-      append `&& python3 -m pip install --user libzim` to `postCreateCommand`
-      in `devcontainer.json`. `knowledge-base.py` needs it to search and read;
-      without it, `list` still works.
-- [ ] **For code a project or a venture keeps in the vault**, uncomment the
-      feature for its language under `features`, from the full catalogue at
-      [containers.dev/features](https://containers.dev/features), and append
-      its bootstrap step to `postCreateCommand`, such as `&& npm ci`,
-      `&& pip install -e .` or `&& go mod download`, so a fresh container is
-      ready to build it. Add its editor extension to
-      `customizations.vscode.extensions`.
-- [ ] Keep what `postCreateCommand` already does: it installs what the
-      repository's own checks need and switches on the hooks.
-- [ ] Rebuild the container.
+- Every check tool's version is the environment's: a new image reaches this
+  container after `docker pull ghcr.io/tannergolden/environment:1` and a
+  rebuild.
+- Add an editor extension to `customizations.vscode.extensions`, and anything
+  the vault needs beyond the image to `postCreateCommand`, keeping what is
+  already there.
+- Rebuild the container after any change here.
 
 > [!NOTE]
 > **There is no `settings` block, deliberately.** VS Code reads
@@ -93,7 +83,7 @@ as an error.
 
 <div align="center">
 
-**Equip it for the vault, and for nothing else.**
+**The same tools as CI, wherever you open it.**
 
 [↑ Back to Top](#top)
 
