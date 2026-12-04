@@ -129,13 +129,13 @@ keywords and a status. Option 3 doubles every note's head, and the two copies dr
 - [ADR-0001](ADR-0001-AGENTS-Holds-The-Vaults-Rules.md), whose note-format consequence this
   replaces
 - The account's standard:
-  [Frontmatter Metadata](https://github.com/tannergolden/standards/blob/Development/docs/technical/interface/Document-Styling-&-Formatting.md#-frontmatter-metadata)
+  [Frontmatter Metadata](https://github.com/tannergolden/standards/blob/v1/docs/technical/interface/Document-Styling-&-Formatting.md#-frontmatter-metadata)
 
 ### 🔗 See also
 
 > [!TIP]
 > Every canonical guide is indexed in the
-> [&#x1F4DA; Standards Index](https://github.com/tannergolden/standards/blob/Development/docs/README.md).
+> [&#x1F4DA; Standards Index](https://github.com/tannergolden/standards/blob/v1/docs/README.md).
 > If you rename or move a file, update every reference to it across the repository to prevent link
 > drift.
 

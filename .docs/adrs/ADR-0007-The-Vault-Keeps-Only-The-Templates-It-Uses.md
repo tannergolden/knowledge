@@ -150,14 +150,14 @@ scripts, community files and forms, and the other `.docs/` folder READMEs.
 - [How A Change Reaches A Vault](../distribution/How-A-Change-Reaches-A-Vault.md): the two hops, and
   what the mapping excludes
 - The standards'
-  [Template Sync](https://github.com/tannergolden/standards/blob/Development/docs/distribution/automation/Template-Sync.md),
+  [Template Sync](https://github.com/tannergolden/standards/blob/v1/docs/distribution/automation/Template-Sync.md),
   A Template Derived From Another
 
 ### 🔗 See also
 
 > [!TIP]
 > Every canonical guide is indexed in the
-> [&#x1F4DA; Standards Index](https://github.com/tannergolden/standards/blob/Development/docs/README.md).
+> [&#x1F4DA; Standards Index](https://github.com/tannergolden/standards/blob/v1/docs/README.md).
 > If you rename or move a file, update every reference to it across the repository to prevent link
 > drift.
 

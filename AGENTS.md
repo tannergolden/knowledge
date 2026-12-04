@@ -175,7 +175,7 @@ purpose is in `.github/scripts/README.md`.
   `lint-notes.py` passes on it.
 - What the task changed about the owner's world is recorded in `Memory/` and the Log.
 - The change is committed, with a message that follows
-  [Conventional Commits](https://github.com/tannergolden/standards/blob/Development/docs/distribution/Conventional-Commits.md).
+  [Conventional Commits](https://github.com/tannergolden/standards/blob/v1/docs/distribution/Conventional-Commits.md).
 - The owner knows which files changed and what is not yet committed.
 
 ## Conventions
@@ -190,7 +190,7 @@ In short:
 - **Markdown is GitHub's**, with its five alerts and wikilinks as the one addition, linked as
   [the link topology](.docs/technical/vault/Link-Topology.md) allows.
 - **Every folder's note is its `README.md`**, a page as well: it follows the account's
-  [document styling](https://github.com/tannergolden/standards/blob/Development/docs/technical/interface/Document-Styling-&-Formatting.md)
+  [document styling](https://github.com/tannergolden/standards/blob/v1/docs/technical/interface/Document-Styling-&-Formatting.md)
   in full, centered header and footer included, while every other note carries neither. The
   scaffolds new notes are copied from live in `.template/` folders.
 - **Names are plain**: spaces or hyphens, never underscores.

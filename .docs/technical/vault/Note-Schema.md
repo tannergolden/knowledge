@@ -25,7 +25,7 @@ _One hidden block, every note, checked on every edit._
 Every note in the vault opens with hidden frontmatter: an HTML comment holding a few flat fields
 that tell a reader, or any tool, what the note is before the body is read. The fields are the account's own
 standard,
-[Frontmatter Metadata](https://github.com/tannergolden/standards/blob/Development/docs/technical/interface/Document-Styling-&-Formatting.md#-frontmatter-metadata)
+[Frontmatter Metadata](https://github.com/tannergolden/standards/blob/v1/docs/technical/interface/Document-Styling-&-Formatting.md#-frontmatter-metadata)
 in the Document Styling guide, so a note reads the same way as every document in every repository.
 
 A note is any `.md` file in the seven top folders, their `.template/` scaffolds included. Each
@@ -71,7 +71,7 @@ say, and a field that only repeats them drifts. A note's subject is its path, ne
 
 > [!IMPORTANT]
 > **A folder's `README.md` is a page as well as its folder's note.** The account's
-> [Document Styling & Formatting](https://github.com/tannergolden/standards/blob/Development/docs/technical/interface/Document-Styling-&-Formatting.md)
+> [Document Styling & Formatting](https://github.com/tannergolden/standards/blob/v1/docs/technical/interface/Document-Styling-&-Formatting.md)
 > spares a vault's notes the decorative header and footer, and holds its `README.md` pages to the
 > whole specification. So each folder's README opens with the centered header (one emoji and the
 > folder's name, fully capped, as its H1 and its `title`, the top anchor, a one-line description and
